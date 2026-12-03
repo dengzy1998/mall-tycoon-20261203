@@ -1,4 +1,4 @@
-// Mall Tycoon — hand-in program (Node 22, standard library only).
+// Galleria — hand-in program (Node 22, standard library only).
 // Copies game/ and screenshots/ beside this file to /output (or MAKEFUN_OUTPUT_DIR
 // outside the grader) and writes /output/dossier.json with the kit's buildDossier.
 // Deterministic: same inputs, same bytes, every run.
@@ -26,4 +26,4 @@ const caps = {
 };
 
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log(`Mall Tycoon handed in to ${out}`);
+console.log(`Galleria handed in to ${out}`);

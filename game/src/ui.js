@@ -1,4 +1,4 @@
-// Mall Tycoon — ui: DOM panels, HUD, ledger table, toasts and modals.
+// Galleria — ui: DOM panels, HUD, ledger table, toasts and modals.
 // The canvas draws the mall; everything the player clicks in the panels lives here.
 import { SHOP_TYPES, STAFF_TYPES, computeRatings, netWorth, starRating, propertyValue } from './state.js';
 import { upgradeCost, shopDef, shopCount } from './shops.js';

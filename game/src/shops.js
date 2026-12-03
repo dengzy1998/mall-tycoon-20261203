@@ -1,4 +1,4 @@
-// Mall Tycoon — shops: building, upgrading, daily income and demand.
+// Galleria — shops: building, upgrading, daily income and demand.
 // Every shop earns rent + sales; sales scale with footfall, demand, ratings and level.
 import { SHOP_TYPES, computeRatings, clamp } from './state.js';
 

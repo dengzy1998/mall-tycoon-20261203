@@ -1,4 +1,4 @@
-/* Mall Tycoon — styles: warm mall palette, side-nav layout, dense readable panels. */
+/* Galleria — styles: warm mall palette, side-nav layout, dense readable panels. */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2436; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: #222; }
 #app { display: flex; flex-direction: column; height: 100vh; }
@@ -6,9 +6,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2436; fon
 
 /* ---- HUD strip ---- */
 #hud { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: linear-gradient(90deg, #2b3a67, #4a2b6b); color: #fff; flex-wrap: wrap; }
-.brand { font-weight: 900; font-size: 20px; letter-spacing: 1px; margin-right: 6px; }
+.brand { font-weight: 900; font-size: 22px; letter-spacing: 1px; margin-right: 6px; }
 .brand .tag { font-size: 11px; font-weight: 400; color: #ffd76a; }
-.hud-stat { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 5px 10px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.hud-stat { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 5px 10px; font-size: 15px; font-weight: 700; white-space: nowrap; }
 .hud-stat span { font-weight: 800; }
 .hud-btns { margin-left: auto; display: flex; gap: 6px; }
 .hud-btns button, .big-btn { cursor: pointer; border: none; border-radius: 8px; padding: 8px 12px; font-weight: 700; font-size: 13px; background: #ffd76a; color: #3a2a00; }
@@ -24,7 +24,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2436; fon
 .nav-btn.active { background: #ffd76a; color: #3a2a00; border-color: #fff; }
 .nav-foot { margin-top: auto; color: #8fa0cc; font-size: 10px; line-height: 1.4; padding: 4px; }
 
-#plot-wrap { flex: 1; position: relative; background: #7ec850; min-width: 0; display: flex; align-items: center; justify-content: center; }
+#plot-wrap { flex: 1; position: relative; background: #e8d5a8; min-width: 0; display: flex; align-items: center; justify-content: center; }
 #mall { width: 100%; height: 100%; display: block; cursor: pointer; }
 #plot-hint { position: absolute; left: 10px; bottom: 8px; background: rgba(0,0,0,.65); color: #fff; padding: 5px 10px; border-radius: 8px; font-size: 12px; }
 #toast { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #fff3bf; color: #5c3d00; border: 2px solid #ffd76a; padding: 7px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; display: none; max-width: 90%; }
@@ -65,7 +65,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2436; fon
 .goal-state { float: right; font-weight: 800; }
 
 /* ---- bottom ledger strip ---- */
-#ledger-strip { display: flex; gap: 12px; align-items: center; padding: 7px 10px; background: #fff3bf; border-top: 3px solid #f08c00; font-size: 12px; overflow-x: auto; white-space: nowrap; }
+#ledger-strip { display: flex; gap: 12px; align-items: center; padding: 7px 10px; background: #fff3bf; border-top: 3px solid #f08c00; font-size: 13px; overflow-x: auto; white-space: nowrap; }
 #ledger-strip b { color: #1864ab; }
 
 /* ---- overlays ---- */

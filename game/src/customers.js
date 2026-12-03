@@ -1,4 +1,4 @@
-// Mall Tycoon — customers: walkers who enter, visit a shop, pay, and leave coins.
+// Galleria — customers: walkers who enter, visit a shop, pay, and leave coins.
 // Pure canvas entities: position, target shop, wallet, mood. No DOM needed per walker.
 import { shopDef } from './shops.js';
 
@@ -58,7 +58,7 @@ export function stepCustomers(state, dt) {
         state.coinsCollected += 1;
         state.visitorsToday += 1;
         state.visitorsTotal += 1;
-        spawnCoinBurst(state, c.x, c.y);
+        spawnCoinBurst(state, c.x, c.y, sale);
         const shopName = currentShopName(state, c);
         state.log.unshift(`${c.name} spent $${sale} at ${shopName} ${c.mood}`);
         if (state.log.length > 6) state.log.pop();
@@ -93,24 +93,27 @@ export function currentShopName(state, c) {
   return best || 'the mall';
 }
 
-export function spawnCoinBurst(state, x, y) {
+export function spawnCoinBurst(state, x, y, amt = 0) {
   for (let i = 0; i < 4; i++) {
     state.coins.push({
       x, y,
       vx: (Math.random() - 0.5) * 2.4,
       vy: -1.5 - Math.random() * 1.6,
       life: 46,
+      amt: i === 0 ? amt : 0, // one labelled coin per sale; the rest are sparkle
     });
   }
 }
 
 // Coins fly up toward the till (top-right of the canvas) then fade.
+// Floating demo coins (float: true) stay put so the cover shot keeps its coin pops.
 export function stepCoins(state) {
   for (const coin of state.coins) {
+    if (coin.float) continue;
     coin.x += coin.vx;
     coin.y += coin.vy;
     coin.vy += 0.06;
     coin.life -= 1;
   }
-  state.coins = state.coins.filter((c) => c.life > 0);
+  state.coins = state.coins.filter((c) => c.life > 0 || c.float);
 }

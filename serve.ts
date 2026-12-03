@@ -1,4 +1,4 @@
-// Mall Tycoon — tiny static server for local play-testing.
+// Galleria — tiny static server for local play-testing.
 // `node serve.ts` serves game/ on http://localhost:8080 (or --port N).
 // Standard library only; refuses any path outside game/.
 import { createReadStream, statSync } from 'node:fs';
@@ -43,5 +43,5 @@ createServer((request, response) => {
   });
   createReadStream(file).pipe(response);
 }).listen(port, '127.0.0.1', () => {
-  console.log(`Mall Tycoon game/ is on http://localhost:${port}`);
+  console.log(`Galleria game/ is on http://localhost:${port}`);
 });

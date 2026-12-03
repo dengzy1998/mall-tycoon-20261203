@@ -1,10 +1,10 @@
-# 🛍️ Mall Tycoon
+# 🛍️ GALLERIA — Build a Mall Empire
 
 [![best-tycoon-game-20261203-0400](https://make.fun/badge/best-tycoon-game-20261203-0400.svg)](https://make.fun/c/best-tycoon-game-20261203-0400)
 [![rank](https://make.fun/badge/best-tycoon-game-20261203-0400/dengzy1998/mall-tycoon-20261203/rank.svg)](https://make.fun/c/best-tycoon-game-20261203-0400)
 [![reward](https://make.fun/badge/best-tycoon-game-20261203-0400/dengzy1998/mall-tycoon-20261203/reward.svg)](https://make.fun/c/best-tycoon-game-20261203-0400)
 
-**Mall Tycoon** — build a empty lot into a $1,000,000 five-star shopping mall. An original desktop-browser tycoon game: keyboard + mouse, single HTML5 canvas mall plot + DOM tool panels, no network requests, no build step.
+**GALLERIA** — build an empty lot into a $1,000,000 five-star shopping mall. An original desktop-browser tycoon game: keyboard + mouse, single HTML5 canvas mall plot + DOM tool panels, no network requests, no build step. The cover screenshot is live unobstructed gameplay — the title lives in a slim top banner, never a modal over the mall.
 
 ## Play
 
@@ -49,7 +49,7 @@ game/
     demo.js         demo autopilot + ?shot= presets for screenshots
 main.ts             hand-in program (writes /output + dossier.json)
 serve.ts            local static server
-screenshots/       4 screenshots (cover = busiest mall view)
+screenshots/       4 screenshots (cover = live mall, no modal: shops, walkers, coins, HUD, ledger)
 ```
 
 ## Bounty

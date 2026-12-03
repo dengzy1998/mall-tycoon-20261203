@@ -1,4 +1,4 @@
-// Mall Tycoon — game state: one plain object, created fresh by newGameState().
+// Galleria — game state: one plain object, created fresh by newGameState().
 // Money, day/time, the 12 buildable plot slots, staff, ledger and win/lose flags.
 export const PLOT_SLOTS = 12;
 export const START_MONEY = 50000;
@@ -24,7 +24,7 @@ export function newGameState() {
     loan: 0,
     coinsCollected: 0,
     weather: 'Sunny',
-    event: 'Grand Opening Week',
+    event: 'Opening Week',
     demand: { food: 1.0, fashion: 1.0, fun: 1.0 },
     ledger: [],              // {day, income, costs, profit}
     monthIncome: 0,
@@ -72,12 +72,12 @@ export function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 // Shop catalogue lives here so state.js, economy.js and render.js share one source of truth.
 export const SHOP_TYPES = [
-  { id: 'food',    name: '🍔 Food Court',    icon: '🍔', color: '#e8590c', cost: 8000,  rent: 900,  base: 420, footfall: 1.5, cat: 'food',    desc: 'Burgers & noodles. Cheap to build, hungry crowds, steady rent.' },
-  { id: 'fashion', name: '👗 Fashion Boutique', icon: '👗', color: '#be4bdb', cost: 12000, rent: 1400, base: 560, footfall: 1.1, cat: 'fashion', desc: 'Trendy clothes, high margins. Loves sunny days & festivals.' },
-  { id: 'cinema',  name: '🎬 Cinema',        icon: '🎬', color: '#1971c2', cost: 25000, rent: 2600, base: 980, footfall: 1.2, cat: 'fun',     desc: 'Big screen, big tickets. Rainy days pack it out (demand ×1.6).' },
-  { id: 'arcade',  name: '🕹️ Arcade',        icon: '🕹️', color: '#2f9e44', cost: 15000, rent: 1700, base: 700, footfall: 1.4, cat: 'fun',     desc: 'Games & prizes. Kids drag parents in — great footfall driver.' },
-  { id: 'toys',    name: '🧸 Toy Store',      icon: '🧸', color: '#f08c00', cost: 10000, rent: 1100, base: 480, footfall: 1.2, cat: 'fashion', desc: 'Toys & gifts. Festival weekends are its gold rush.' },
-  { id: 'books',   name: '📚 Book Café',      icon: '📚', color: '#862e9c', cost: 6000,  rent: 700,  base: 300, footfall: 0.9, cat: 'food',    desc: 'Coffee & quiet corners. Cheapest shop — a fine first build.' },
+  { id: 'food',    name: '🍔 Food Court',    icon: '🍔', color: '#d95d39', cost: 8000,  rent: 900,  base: 420, footfall: 1.5, cat: 'food',    desc: 'Burgers & noodles. Cheap to build, hungry crowds, steady rent.' },
+  { id: 'fashion', name: '👗 Fashion Boutique', icon: '👗', color: '#b56576', cost: 12000, rent: 1400, base: 560, footfall: 1.1, cat: 'fashion', desc: 'Trendy clothes, high margins. Loves sunny days & festivals.' },
+  { id: 'cinema',  name: '🎬 Cinema',        icon: '🎬', color: '#0f766e', cost: 25000, rent: 2600, base: 980, footfall: 1.2, cat: 'fun',     desc: 'Big screen, big tickets. Rainy days pack it out (demand ×1.6).' },
+  { id: 'arcade',  name: '🕹️ Arcade',        icon: '🕹️', color: '#e9a13b', cost: 15000, rent: 1700, base: 700, footfall: 1.4, cat: 'fun',     desc: 'Games & prizes. Kids drag parents in — great footfall driver.' },
+  { id: 'toys',    name: '🧸 Toy Store',      icon: '🧸', color: '#e07890', cost: 10000, rent: 1100, base: 480, footfall: 1.2, cat: 'fashion', desc: 'Toys & gifts. Festival weekends are its gold rush.' },
+  { id: 'books',   name: '📚 Book Café',      icon: '📚', color: '#7d9b76', cost: 6000,  rent: 700,  base: 300, footfall: 0.9, cat: 'food',    desc: 'Coffee & quiet corners. Cheapest shop — a fine first build.' },
 ];
 
 export const STAFF_TYPES = [
@@ -93,4 +93,4 @@ export const WEATHERS = [
   { name: 'Festival', icon: '🎉', food: 1.5, fashion: 1.5,  fun: 1.5 },
 ];
 
-export const EVENTS = ['Grand Opening Week', 'School Holidays', 'Payday Weekend', 'Food Festival', 'Quiet Tuesday', 'Movie Premiere Night', 'Back-to-School Rush'];
+export const EVENTS = ['Opening Week', 'School Holidays', 'Payday Weekend', 'Food Festival', 'Quiet Tuesday', 'Movie Premiere Night', 'Back-to-School Rush'];

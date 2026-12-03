@@ -1,4 +1,4 @@
-// Mall Tycoon — economy: day rollover, weather/events, loans, ledger, win/lose.
+// Galleria — economy: day rollover, weather/events, loans, ledger, win/lose.
 // A "day" ticks in real time; Next Day fast-forwards. Interest, wages and rent settle daily.
 import { WEATHERS, EVENTS, netWorth, WIN_WORTH, BANKRUPT_AT, clamp } from './state.js';
 import { dailyIncomeFor, staffWages, dailyFootfall } from './shops.js';

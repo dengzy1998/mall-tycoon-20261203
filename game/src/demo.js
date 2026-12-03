@@ -1,4 +1,4 @@
-// Mall Tycoon — demo: builds a rich, busy mall instantly for screenshots and the
+// Galleria — demo: builds a rich, busy mall instantly for screenshots and the
 // "Watch Demo Mall" button, and honours ?shot= presets so every screenshot is reproducible.
 // ?demo=1  -> full mall, mid-day, customers everywhere (the cover shot).
 // ?shot=build -> build menu open over a half-built mall.
@@ -50,20 +50,28 @@ export function applyDemoPreset(state, params) {
       'Sam spent $12 at 📚 Book Café 🙂',
     ];
     // Pre-place a crowd of shoppers mid-visit so the cover is alive at once.
+    // They stand at the shop doors (low in the slot) so the name plaques stay clear.
     for (let i = 0; i < 26; i++) {
       const slotIndex = i % 8;
       const col = slotIndex % 4, row = Math.floor(slotIndex / 4);
       state.customers.push({
         name: 'Guest', color: ['#e64980', '#1971c2', '#2f9e44', '#f08c00'][i % 4],
         x: 150 + col * 185 + 20 + ((i * 37) % 120),
-        y: 90 + row * 145 + 40 + ((i * 23) % 70),
+        y: 90 + row * 145 + 95 + ((i * 13) % 18),
         tx: 0, ty: 0, speed: 0.8, state: 'shopping',
         timer: 60 + (i % 5) * 30, spent: 0, mood: '😊',
       });
     }
-    for (let i = 0; i < 14; i++) {
-      state.coins.push({ x: 300 + (i * 53) % 500, y: 120 + (i * 31) % 300, vx: 0.4, vy: -1.2, life: 40 });
-    }
+    // Floating coins: pinned to the walkway gaps and paths with readable +$ labels,
+    // so they never cover a shop's name plaque.
+    const coinSpots = [
+      [220, 224], [380, 224], [540, 224], [700, 224],
+      [220, 369], [380, 369], [540, 369], [700, 369],
+      [80, 69], [700, 69], [100, 540], [800, 540],
+    ];
+    coinSpots.forEach(([x, y], i) => {
+      state.coins.push({ x, y, vx: 0, vy: 0, life: 9999, float: true, amt: 12 + ((i * 13) % 38) });
+    });
   };
 
   if (shot === 'titlecover') { rich(state); return 'titlecover'; }
@@ -90,8 +98,10 @@ export function applyDemoPreset(state, params) {
     return 'end';
   }
   // Default: demo=1 or shot=mobile/cover -> the full rich mall.
+  // Autopilot stays OFF for the shot presets: left on, it can build the
+  // 10th shop, hit 5 stars and pop the WIN modal over the cover frame.
   rich(state);
-  state.demo = true;
+  state.demo = params.get('demo') === '1';
   return shot === 'mobile' ? 'mobile' : 'cover';
 }
 

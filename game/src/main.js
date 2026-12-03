@@ -1,4 +1,4 @@
-// Mall Tycoon — main: boot, game loop, clock, mouse + keyboard input, sound blips.
+// Galleria — main: boot, game loop, clock, mouse + keyboard input, sound blips.
 // One rAF loop: advances the mall clock, spawns shoppers, steps customers/coins, draws.
 import { newGameState, SHOP_TYPES } from './state.js';
 import { buildShop, upgradeShop, dailyFootfall, shopCount } from './shops.js';
@@ -210,6 +210,9 @@ function loop(now) {
 
 // --- boot: apply the shot preset, then start ---
 (function boot() {
+  // In a screenshot preset the DOM plot hint would cover the entrance bar:
+  // hide it so the frame stays clean. Normal play keeps the hint.
+  if (panel) document.getElementById('plot-hint').classList.add('hidden');
   if (panel === 'title') {
     // Title screen over an empty plot; game not started.
   } else if (panel === 'titlecover') {
