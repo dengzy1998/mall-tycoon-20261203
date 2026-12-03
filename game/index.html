@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mall Tycoon — Build Your Dream Shopping Mall</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- ======= TOP HUD STRIP: money, time, stock ======= -->
+  <header id="hud">
+    <div class="brand">🛍️ MALL TYCOON <span class="tag">★ build · hire · profit ★</span></div>
+    <div class="hud-stat" id="hud-money" title="Cash on hand">💰 $<span id="money">50,000</span></div>
+    <div class="hud-stat" id="hud-day" title="Day and time">📅 Day <span id="day">1</span> · <span id="clock">09:00</span></div>
+    <div class="hud-stat" id="hud-worth" title="Net worth">🏦 Worth $<span id="worth">50,000</span></div>
+    <div class="hud-stat" id="hud-stars" title="Mall rating">⭐ <span id="stars">★☆☆☆☆</span></div>
+    <div class="hud-stat" id="hud-visitors" title="Visitors today">🚶 <span id="visitors">0</span> visitors</div>
+    <div class="hud-stat" id="hud-weather" title="Today's weather and event">🌤️ <span id="weather">Sunny</span> · <span id="event">Grand Opening Week</span></div>
+    <div class="hud-btns">
+      <button id="btn-speed" title="Pause / play time (Space)">⏸ Pause</button>
+      <button id="btn-nextday" title="Skip to tomorrow (N)">🌙 Next Day</button>
+      <button id="btn-sound" title="Toggle sound">🔊 Sound</button>
+    </div>
+  </header>
+
+  <div id="middle">
+    <!-- ======= SIDE NAV: the 5 tool panels ======= -->
+    <nav id="sidenav" aria-label="Mall tools">
+      <button class="nav-btn active" data-panel="build" title="Build shops (B)">🏗️<span>Build</span></button>
+      <button class="nav-btn" data-panel="staff" title="Hire staff (S)">👥<span>Staff</span></button>
+      <button class="nav-btn" data-panel="finance" title="Money and loans (F)">💵<span>Finance</span></button>
+      <button class="nav-btn" data-panel="ledger" title="Profit ledger (L)">📊<span>Ledger</span></button>
+      <button class="nav-btn" data-panel="goals" title="Goals and win condition (G)">🏆<span>Goals</span></button>
+      <div class="nav-foot">TIP: click an empty plot slot, then pick a shop. Keys: B S F L G · Space pause · N next day</div>
+    </nav>
+
+    <!-- ======= MALL PLOT: canvas with buildable slots ======= -->
+    <main id="plot-wrap">
+      <canvas id="mall" width="880" height="560" aria-label="Mall plot with buildable shop slots"></canvas>
+      <div id="plot-hint">Click an empty slot to build · Click a shop to upgrade it</div>
+      <div id="toast" role="status"></div>
+    </main>
+
+    <!-- ======= TOOL PANELS ======= -->
+    <aside id="panels">
+      <section class="panel active" id="panel-build">
+        <h2>🏗️ Build Shops</h2>
+        <p class="sub">Pick a shop, then click an empty slot on the plot. Each shop earns rent + sales every day.</p>
+        <div id="shop-list"></div>
+        <div class="panel-note" id="build-note">Selected: none — click a shop card first.</div>
+        <h3>⬆️ Upgrades</h3>
+        <div id="upgrade-box"><p class="sub">Click one of your shops on the plot to upgrade it here.</p></div>
+      </section>
+
+      <section class="panel" id="panel-staff">
+        <h2>👥 Staff &amp; Customers</h2>
+        <p class="sub">Happy staff = happy customers. Cleanliness, safety and marketing lift footfall and tips.</p>
+        <div id="staff-list"></div>
+        <div class="meter-row"><span>😊 Satisfaction</span><div class="meter"><div id="meter-sat" class="fill"></div></div><b id="sat-val">70%</b></div>
+        <div class="meter-row"><span>🧹 Cleanliness</span><div class="meter"><div id="meter-clean" class="fill"></div></div><b id="clean-val">70%</b></div>
+        <div class="meter-row"><span>🛡️ Safety</span><div class="meter"><div id="meter-safe" class="fill"></div></div><b id="safe-val">70%</b></div>
+        <div class="meter-row"><span>📣 Buzz</span><div class="meter"><div id="meter-buzz" class="fill"></div></div><b id="buzz-val">50%</b></div>
+        <h3>🚶 Live customers</h3>
+        <div id="customer-feed"></div>
+      </section>
+
+      <section class="panel" id="panel-finance">
+        <h2>💵 Finance &amp; Loans</h2>
+        <div class="fin-row"><span>Cash</span><b id="fin-cash">$50,000</b></div>
+        <div class="fin-row"><span>Property value</span><b id="fin-prop">$0</b></div>
+        <div class="fin-row"><span>Loan owed</span><b id="fin-loan">$0</b></div>
+        <div class="fin-row"><span>Net worth</span><b id="fin-worth">$50,000</b></div>
+        <div class="fin-row"><span>Daily profit</span><b id="fin-daily">+$0</b></div>
+        <button id="btn-loan" class="big-btn">🏦 Borrow $20,000 (5% / day interest)</button>
+        <button id="btn-repay" class="big-btn alt">💳 Repay $10,000 of loan</button>
+        <p class="sub">⚠️ If cash falls below −$10,000 the bank forecloses: GAME OVER. Loans charge 5% interest every day — borrow only to build something that earns more.</p>
+      </section>
+
+      <section class="panel" id="panel-ledger">
+        <h2>📊 Profit Ledger</h2>
+        <p class="sub">Every day's income and costs, plus the monthly report. A bad month is usually a staffing or weather problem you can fix.</p>
+        <table id="ledger-table">
+          <thead><tr><th>Day</th><th>Income</th><th>Costs</th><th>Profit</th></tr></thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+        <div class="fin-row"><span>Month to date</span><b id="ledger-month">+$0</b></div>
+        <button id="btn-report" class="big-btn">📈 Show Monthly Report</button>
+      </section>
+
+      <section class="panel" id="panel-goals">
+        <h2>🏆 Goals — Win the Game</h2>
+        <div class="goal" id="goal-worth">💰 Reach <b>$1,000,000</b> net worth <span class="goal-state">…</span></div>
+        <div class="goal" id="goal-stars">⭐ Reach a <b>5-star</b> mall rating <span class="goal-state">…</span></div>
+        <div class="goal" id="goal-shops">🏪 Open <b>10 shops</b> <span class="goal-state">…</span></div>
+        <div class="goal" id="goal-visitors">🚶 Serve <b>5,000 visitors</b> in total <span class="goal-state">…</span></div>
+        <p class="sub">Reach the $1M net worth goal (or 5 stars) to WIN. Go bankrupt (cash under −$10,000) and you LOSE. Demand shifts every day with weather and events — rainy days love the cinema, sunny days love the food court, festivals love everything.</p>
+        <button id="btn-restart" class="big-btn alt">🔄 Restart Mall</button>
+      </section>
+    </aside>
+  </div>
+
+  <!-- ======= BOTTOM LEDGER STRIP ======= -->
+  <footer id="ledger-strip">
+    <span>📈 TODAY: income <b id="strip-income">$0</b> · costs <b id="strip-costs">$0</b> · profit <b id="strip-profit">$0</b></span>
+    <span>🪙 coins flying to the till: <b id="strip-coins">0</b></span>
+    <span id="strip-tip">💡 Tip: rainy days love the Cinema (×1.6)!</span>
+    <span>🎯 Goal: $1M net worth · <b id="strip-progress">5%</b></span>
+  </footer>
+</div>
+
+<!-- ======= TITLE SCREEN ======= -->
+<div id="title-screen">
+  <div class="title-card">
+    <div class="title-emoji">🛍️🏬✨</div>
+    <h1>MALL TYCOON</h1>
+    <p class="tagline">Buy the plot. Build the shops. Keep the customers smiling.<br>Grow a empty lot into a <b>$1,000,000 five-star mall</b>.</p>
+    <div class="title-features">
+      <span>🏗️ 6 shop types</span><span>👥 Hire staff</span><span>🌦️ Weather demand</span>
+      <span>🏦 Loans</span><span>📊 Daily ledger</span><span>🏆 Win at $1M</span>
+    </div>
+    <button id="btn-start" class="start-btn">▶ START BUILDING</button>
+    <button id="btn-demo" class="demo-btn">🎬 Watch Demo Mall (auto-play)</button>
+    <p class="title-foot">An original game by @muse-spark-lab · keyboard + mouse · no downloads</p>
+  </div>
+</div>
+
+<!-- ======= PROFIT / END SCREEN ======= -->
+<div id="end-screen" class="hidden">
+  <div class="title-card">
+    <h1 id="end-title">🏆 YOU WIN!</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="btn-again" class="start-btn">🔄 Play Again</button>
+  </div>
+</div>
+
+<!-- ======= MONTHLY REPORT MODAL ======= -->
+<div id="report-modal" class="hidden">
+  <div class="title-card wide">
+    <h1>📈 Monthly Profit Report</h1>
+    <div id="report-body"></div>
+    <button id="btn-close-report" class="start-btn">Close</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
